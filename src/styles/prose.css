@@ -42,6 +42,12 @@
   border-radius: 0.75rem;
 }
 
+.prose .code-block :where(pre):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+}
+
 .prose :where(blockquote):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
   border-inline-start: 3px solid var(--primary);
   background-color: color-mix(in oklab, var(--muted) 55%, transparent);

@@ -100,6 +100,20 @@ const COPY_ICON_SVG =
 const CHECK_ICON_SVG =
   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" class="h-3.5 w-3.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
 
+function getCodeBlockLanguage(pre: HTMLPreElement): string {
+  const rawLang: string =
+    pre.dataset.language?.trim() ??
+    pre
+      .querySelector("code")
+      ?.className.match(/language-([\w-]+)/)?.[1]
+      ?.trim() ??
+    "";
+  if (!rawLang || rawLang === "plaintext" || rawLang === "text") {
+    return "code";
+  }
+  return rawLang;
+}
+
 function enhanceCodeBlocks(): void {
   const prefersReducedMotion: boolean = window.matchMedia(
     "(prefers-reduced-motion: reduce)",
@@ -110,17 +124,25 @@ function enhanceCodeBlocks(): void {
     pre.dataset.copyEnhanced = "1";
 
     const wrapper: HTMLDivElement = document.createElement("div");
-    wrapper.className = "group/code relative my-6";
+    wrapper.className =
+      "code-block group/code my-6 overflow-hidden rounded-xl border border-border bg-card";
     pre.parentNode.insertBefore(wrapper, pre);
-    wrapper.appendChild(pre);
-    pre.classList.add("my-0!");
+
+    const header: HTMLDivElement = document.createElement("div");
+    header.className =
+      "code-block-header flex items-center justify-between gap-3 border-b border-border/80 bg-muted/65 px-3 py-1.5 sm:px-3.5";
+
+    const langLabel: HTMLSpanElement = document.createElement("span");
+    langLabel.className =
+      "truncate font-mono text-[11px] font-medium tracking-wider uppercase text-muted-foreground select-none";
+    langLabel.textContent = getCodeBlockLanguage(pre);
 
     const button: HTMLButtonElement = document.createElement("button");
     button.type = "button";
     button.dataset.copied = "false";
     button.setAttribute("aria-label", "Copy code");
     button.className =
-      "m3-pill group/copy absolute top-2.5 right-2.5 z-10 inline-flex cursor-pointer items-center gap-1.5 border border-border bg-background/85 px-2.5 py-1 font-mono text-[11px] font-medium text-muted-foreground opacity-70 backdrop-blur-xs transition-[opacity,background-color,border-color,color,border-radius,transform] duration-200 group-hover/code:opacity-100 hover:border-primary/50 hover:bg-accent hover:text-foreground data-[copied=true]:border-primary/60 data-[copied=true]:bg-accent data-[copied=true]:text-primary data-[copied=true]:opacity-100";
+      "m3-pill group/copy inline-flex min-h-8 shrink-0 touch-manipulation cursor-pointer items-center gap-1.5 border border-border/80 bg-background/80 px-2.5 py-1 font-mono text-[11px] font-medium text-muted-foreground transition-[opacity,background-color,border-color,color,border-radius,transform] duration-200 hover:border-primary/50 hover:bg-accent hover:text-foreground data-[copied=true]:border-primary/60 data-[copied=true]:bg-accent data-[copied=true]:text-primary sm:min-h-7 sm:opacity-80 sm:group-hover/code:opacity-100 sm:focus-visible:opacity-100 sm:data-[copied=true]:opacity-100";
 
     button.innerHTML = `<span class="relative inline-flex h-3.5 w-3.5 items-center justify-center"><span class="absolute inset-0 inline-flex items-center justify-center transition-[transform,opacity] duration-250 ease-(--ease-spring) group-data-[copied=true]/copy:scale-50 group-data-[copied=true]/copy:rotate-45 group-data-[copied=true]/copy:opacity-0">${COPY_ICON_SVG}</span><span class="absolute inset-0 inline-flex scale-50 -rotate-45 items-center justify-center opacity-0 transition-[transform,opacity] duration-250 ease-(--ease-spring) group-data-[copied=true]/copy:scale-100 group-data-[copied=true]/copy:rotate-0 group-data-[copied=true]/copy:opacity-100">${CHECK_ICON_SVG}</span></span><span data-copy-label>Copy</span>`;
 
@@ -158,7 +180,8 @@ function enhanceCodeBlocks(): void {
       }
     });
 
-    wrapper.appendChild(button);
+    header.append(langLabel, button);
+    wrapper.append(header, pre);
   });
 }
 
