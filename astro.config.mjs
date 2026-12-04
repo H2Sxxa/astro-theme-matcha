@@ -52,6 +52,12 @@ export default defineConfig({
     domains: ["avatars.githubusercontent.com"],
   },
   markdown: {
+    shikiConfig: {
+      themes: {
+        light: "vitesse-light",
+        dark: "vitesse-dark",
+      },
+    },
     processor: unified({
       rehypePlugins: [
         rehypeHeadingIds,
