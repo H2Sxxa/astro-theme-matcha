@@ -77,11 +77,17 @@ function springEase(progress: number): number {
   );
 }
 
-let rafId = 0;
-let startTime = 0;
-let startShapeIndex = 0;
+let singletonStop: (() => void) | null = null;
+let globalShapeCursor = 0;
 
-function renderFrame(container: HTMLElement, now: number): void {
+export const INITIAL_M3E_PATH: string = pointsToSmoothPath(M3E_SHAPES[0]);
+
+function renderFrame(
+  container: HTMLElement,
+  now: number,
+  startTime: number,
+  startShapeIndex: number,
+): void {
   const elapsed: number = now - startTime;
   const stepFloat: number = elapsed / MORPH_STEP_MS;
   const stepIndex: number = Math.floor(stepFloat);
@@ -111,23 +117,39 @@ function renderFrame(container: HTMLElement, now: number): void {
   });
 }
 
+export function createM3eLoader(container: HTMLElement): () => void {
+  let rafId = 0;
+  let stopped = false;
+  const startTime: number = performance.now();
+  const startShapeIndex: number = globalShapeCursor % M3E_SHAPES.length;
+  globalShapeCursor = (globalShapeCursor + 1) % M3E_SHAPES.length;
+
+  const tick = (now: number): void => {
+    if (stopped) return;
+    renderFrame(container, now, startTime, startShapeIndex);
+    rafId = requestAnimationFrame(tick);
+  };
+
+  renderFrame(container, startTime, startTime, startShapeIndex);
+  rafId = requestAnimationFrame(tick);
+
+  return () => {
+    stopped = true;
+    if (rafId !== 0) {
+      cancelAnimationFrame(rafId);
+      rafId = 0;
+    }
+  };
+}
+
 export function stopM3eLoader(): void {
-  if (rafId !== 0) {
-    cancelAnimationFrame(rafId);
-    rafId = 0;
+  if (singletonStop) {
+    singletonStop();
+    singletonStop = null;
   }
 }
 
 export function startM3eLoader(container: HTMLElement): void {
   stopM3eLoader();
-  startTime = performance.now();
-  startShapeIndex = (startShapeIndex + 1) % M3E_SHAPES.length;
-
-  const tick = (now: number): void => {
-    renderFrame(container, now);
-    rafId = requestAnimationFrame(tick);
-  };
-
-  renderFrame(container, startTime);
-  rafId = requestAnimationFrame(tick);
+  singletonStop = createM3eLoader(container);
 }

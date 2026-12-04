@@ -25,22 +25,29 @@ const sizes = {
     Astro.props.class,
   )}
 >
-  {
-    typeof src === "string" ? (
-      <Image
-        src={src}
-        alt={alt ?? "Avatar"}
-        inferSize
-        loading="eager"
-        class:list={["rounded-[inherit] object-cover", sizes[size]]}
-      />
-    ) : (
-      <Image
-        src={src}
-        alt={alt ?? "Avatar"}
-        loading="eager"
-        class:list={["rounded-[inherit] object-cover", sizes[size]]}
-      />
-    )
-  }
+  <span
+    class:list={[
+      "block overflow-hidden rounded-[inherit] bg-accent",
+      sizes[size],
+    ]}
+  >
+    {
+      typeof src === "string" ? (
+        <Image
+          src={src}
+          alt={alt ?? "Avatar"}
+          inferSize
+          loading="eager"
+          class="h-full w-full rounded-[inherit] object-cover"
+        />
+      ) : (
+        <Image
+          src={src}
+          alt={alt ?? "Avatar"}
+          loading="eager"
+          class="h-full w-full rounded-[inherit] object-cover"
+        />
+      )
+    }
+  </span>
 </div>
