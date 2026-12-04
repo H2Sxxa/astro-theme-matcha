@@ -12,7 +12,7 @@ import ExpressiveHighlight from "@/components/expressive/ExpressiveHighlight.ast
 const { author } = siteConfig;
 
 const avatarImgClass =
-  "home-avatar-img relative z-2 block h-full w-full scale-[1.08] rounded-[inherit] object-cover opacity-0 [clip-path:circle(0%_at_50%_50%)] will-change-[clip-path,transform,opacity] group-data-[instant=1]:scale-100 group-data-[instant=1]:opacity-100 group-data-[instant=1]:[clip-path:none]";
+  "home-avatar-img relative z-2 block h-full w-full rounded-[inherit] object-cover opacity-0 [clip-path:circle(0%_at_50%_50%)] group-data-[instant=1]:opacity-100 group-data-[instant=1]:[clip-path:none] group-data-[settled=1]:opacity-100 group-data-[settled=1]:[clip-path:none]";
 
 const navPillBase =
   "inline-flex h-8 items-center rounded-2xl px-2.75 text-muted-foreground no-underline transition-[border-radius,transform,background-color,color] duration-300 ease-(--ease-spring) hover:rounded-[10px] hover:bg-primary-container/65 hover:text-on-primary-container active:scale-95 active:rounded-lg";
@@ -28,11 +28,11 @@ const navPillBase =
         <div class="home-reveal [animation-delay:40ms]">
           <div
             id="home-avatar-tilt"
-            class="home-avatar-m3e group relative inline-flex rounded-[40%] border-[1.5px] border-primary/35 bg-primary-container/35 p-1.5 will-change-transform hover:rounded-full hover:border-primary hover:bg-primary-container/65"
+            class="home-avatar-m3e group relative inline-flex rounded-[40%] border-[1.5px] border-primary/35 bg-primary-container/35 p-1.5 will-change-transform hover:rounded-[50%] hover:border-primary hover:bg-primary-container/65"
             data-state="loading"
           >
             <span
-              class="relative block h-28 w-28 overflow-hidden rounded-[inherit] bg-accent md:h-36 md:w-36"
+              class="relative isolate block h-28 w-28 overflow-hidden rounded-[inherit] bg-accent [transform:translateZ(0)] md:h-36 md:w-36"
             >
               <span
                 class="home-avatar-loader pointer-events-none absolute inset-0 z-1 flex items-center justify-center text-primary will-change-[transform,opacity] group-data-[instant=1]:hidden group-data-[state=error]:opacity-40 group-data-[state=error]:transition-opacity"
@@ -204,7 +204,7 @@ const navPillBase =
         forwards;
     }
 
-    .home-avatar-m3e[data-state="loaded"]:not([data-instant="1"])
+    .home-avatar-m3e[data-state="loaded"]:not([data-instant="1"]):not([data-settled="1"])
       .home-avatar-img {
       animation: home-avatar-img-bloom 640ms cubic-bezier(0.16, 1, 0.3, 1) 110ms
         forwards;
@@ -263,8 +263,8 @@ const navPillBase =
     }
 
     @keyframes home-avatar-img-bloom {
-      0% { opacity: 1; clip-path: circle(0% at 50% 50%); transform: scale(1.08); }
-      100% { opacity: 1; clip-path: circle(75% at 50% 50%); transform: scale(1); }
+      0% { opacity: 1; clip-path: circle(0% at 50% 50%); }
+      100% { opacity: 1; clip-path: circle(75% at 50% 50%); }
     }
 
     @keyframes home-avatar-sweep-across {
@@ -274,10 +274,8 @@ const navPillBase =
     }
 
     @keyframes home-avatar-frame-pop {
-      0% { transform: scale(1); }
-      22% { transform: scale(0.978); border-color: color-mix(in oklab, var(--primary) 62%, var(--border)); }
-      62% { transform: scale(1.028); border-color: var(--primary); }
-      100% { transform: scale(1); }
+      0%, 100% { border-color: color-mix(in oklab, var(--primary) 35%, transparent); }
+      45% { border-color: var(--primary); }
     }
 
     @keyframes home-spring-rise {
@@ -387,8 +385,9 @@ const navPillBase =
           requestAnimationFrame(() => {
             avatar.dataset.state = "loaded";
             loaderStopTimer = window.setTimeout(() => {
+              avatar.dataset.settled = "1";
               cleanupAvatarLoader();
-            }, 680);
+            }, 820);
           });
         };
 
