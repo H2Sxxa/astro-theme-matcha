@@ -30,6 +30,22 @@
   --card: oklch(0.994 0.008 calc(var(--hue-primary) - 27));
   --card-foreground: oklch(0.22 0.032 calc(var(--hue-primary) + 1));
 
+  /* Shiki Syntax Highlighting — OKLCH Hue-Driven Dynamic Palette */
+  --astro-code-foreground: var(--card-foreground);
+  --astro-code-background: var(--card);
+  --astro-code-token-comment: oklch(0.54 0.020 calc(var(--hue-primary) + 8));
+  --astro-code-token-punctuation: oklch(0.48 0.018 calc(var(--hue-primary) + 6));
+  --astro-code-token-function: oklch(0.46 0.135 calc(var(--hue-primary) + 15));
+  --astro-code-token-constant: oklch(0.46 0.135 calc(var(--hue-primary) + 65));
+  --astro-code-token-keyword: oklch(0.46 0.145 calc(var(--hue-primary) + 145));
+  --astro-code-token-string: oklch(0.48 0.130 calc(var(--hue-primary) - 125));
+  --astro-code-token-string-expression: oklch(0.48 0.130 calc(var(--hue-primary) - 95));
+  --astro-code-token-parameter: oklch(0.45 0.085 calc(var(--hue-primary) - 45));
+  --astro-code-token-link: var(--primary);
+  --astro-code-token-inserted: oklch(0.48 0.145 148);
+  --astro-code-token-deleted: oklch(0.50 0.165 24);
+  --astro-code-token-changed: oklch(0.52 0.145 75);
+
   --radius: 0.75rem;
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --ease-spring-soft: cubic-bezier(0.22, 1.28, 0.36, 1);
@@ -59,6 +75,22 @@
 
   --card: oklch(0.22 0.022 calc(var(--hue-primary) + 1));
   --card-foreground: oklch(0.94 0.016 calc(var(--hue-primary) - 25));
+
+  /* Shiki Syntax Highlighting — Dark Mode OKLCH Dynamic Palette */
+  --astro-code-foreground: var(--card-foreground);
+  --astro-code-background: var(--card);
+  --astro-code-token-comment: oklch(0.64 0.020 calc(var(--hue-primary) + 8));
+  --astro-code-token-punctuation: oklch(0.72 0.018 calc(var(--hue-primary) + 6));
+  --astro-code-token-function: oklch(0.81 0.120 calc(var(--hue-primary) + 15));
+  --astro-code-token-constant: oklch(0.80 0.125 calc(var(--hue-primary) + 65));
+  --astro-code-token-keyword: oklch(0.79 0.135 calc(var(--hue-primary) + 145));
+  --astro-code-token-string: oklch(0.82 0.120 calc(var(--hue-primary) - 125));
+  --astro-code-token-string-expression: oklch(0.82 0.120 calc(var(--hue-primary) - 95));
+  --astro-code-token-parameter: oklch(0.83 0.080 calc(var(--hue-primary) - 45));
+  --astro-code-token-link: var(--primary);
+  --astro-code-token-inserted: oklch(0.79 0.135 148);
+  --astro-code-token-deleted: oklch(0.76 0.145 24);
+  --astro-code-token-changed: oklch(0.82 0.135 75);
 }
 
 @media (prefers-reduced-motion: reduce) {
